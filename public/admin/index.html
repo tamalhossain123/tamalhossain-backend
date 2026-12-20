@@ -703,9 +703,18 @@
 
       .project-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         gap: 18px;
         align-items: stretch;
+      }
+      @media (max-width: 1400px) {
+        .project-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      @media (max-width: 1024px) {
+        .project-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 620px) {
+        .project-grid { grid-template-columns: 1fr; }
       }
       .project-item-card {
         height: 100%;
@@ -778,6 +787,7 @@
         overflow: hidden;
       }
       .badge-type {
+        white-space: nowrap;
         align-self: flex-start;
         font-size: 0.66rem;
         font-weight: 680;
@@ -2024,7 +2034,7 @@
             <div class="project-toolbar">
               <div class="search-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input class="form-control" id="projectSearchInput" type="text" placeholder="Search projects (Ctrl+K)" oninput="handleProjectSearch(this.value)" />
+                <input class="form-control" id="projectSearchInput" type="search" name="project-search-nofill" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search projects (Ctrl+K)" oninput="handleProjectSearch(this.value)" />
               </div>
               <select class="form-control" id="projectCategoryFilter" onchange="handleProjectCategoryFilter(this.value)">
                 <option value="">All Categories</option>
@@ -3098,7 +3108,7 @@
                   </div>
                   <div class="project-item-body">
                       <div>
-                          <div style="display:flex; gap:6px; margin-bottom: 10px; flex-wrap:wrap; align-items:center;">
+                          <div style="display:flex; gap:6px; margin-bottom: 10px; flex-wrap:nowrap; align-items:center; overflow:hidden;">
                               <span class="badge-type ${isLightbox ? "badge-lightbox" : "badge-url"}">${isLightbox ? "Lightbox" : "Live Link"}</span>
                               <span class="badge-type badge-scroll">${isScroll ? "Scroll" : "Fit"}</span>
                               <span class="badge-type badge-category">${escapeHtml(p.category)}</span>
@@ -3873,6 +3883,8 @@
 
       // Auto Run
       document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("projectSearchInput");
+        if (searchInput) searchInput.value = "";
         checkAuth();
         setupImageDropZone(
           "newProjUploadBox",
