@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const Profile = require('../models/Profile');
+const { protect } = require('../middleware/auth');
 
 // Vercel-Safe Memory Storage (নো লোকাল ডিস্ক রাইট)
 const upload = multer({
@@ -162,7 +163,7 @@ router.get('/', async (req, res) => {
 // ==========================================================================
 // POST /api/profile (ড্যাশবোর্ডের সমস্ত ডেটা সেভ)
 // ==========================================================================
-router.post('/', upload.any(), async (req, res) => {
+router.post('/', protect, upload.any(), async (req, res) => {
     try {
         let profile = await Profile.findOne();
         if (!profile) profile = new Profile();

@@ -46,6 +46,11 @@ const projectSchema = new mongoose.Schema({
     trim: true 
   },
 
+  sortOrder: {
+    type: Number,
+    default: 0
+  },
+
   createdAt: { 
     type: Date, 
     default: Date.now 

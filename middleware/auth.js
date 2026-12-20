@@ -1,40 +1,42 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'tamal_portfolio_super_secret_jwt_key_2026';
+// JWT secret comes from the environment only. No hardcoded fallback:
+// set JWT_SECRET in Vercel project environment variables.
+function getJwtSecret() {
+  return process.env.JWT_SECRET || null;
+}
 
 const protect = (req, res, next) => {
+  const secret = getJwtSecret();
+  if (!secret) {
+    return res.status(500).json({
+      success: false,
+      message: 'Server auth is not configured (JWT_SECRET missing)',
+    });
+  }
   const authHeader = req.headers.authorization;
-
   if (authHeader && authHeader.startsWith('Bearer ')) {
     try {
       const token = authHeader.slice(7).trim();
-
       if (!token || token === 'null' || token === 'undefined') {
-        return res.status(401).json({ 
-          success: false, 
-          message: 'No token found. Please login again.' 
+        return res.status(401).json({
+          success: false,
+          message: 'No token found. Please login again.',
         });
       }
-
-      // টোকেন ডিকোড ও ভেরিফাই
-      const decoded = jwt.verify(token, JWT_SECRET);
-      req.user = decoded;
+      req.user = jwt.verify(token, secret);
       return next();
-
     } catch (error) {
-      console.error('JWT Verification Error:', error.message);
-      return res.status(401).json({ 
-        success: false, 
-        message: 'Invalid or expired token. Please login again.' 
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired token. Please login again.',
       });
     }
   }
-
-  // টোকেন না থাকলে
-  return res.status(401).json({ 
-    success: false, 
-    message: 'Not authorized, no token provided' 
+  return res.status(401).json({
+    success: false,
+    message: 'Not authorized, no token provided',
   });
 };
 
-module.exports = { protect };
+module.exports = { protect, getJwtSecret };

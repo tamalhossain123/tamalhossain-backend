@@ -62,7 +62,7 @@
           0 12px 30px -8px rgba(0, 0, 0, 0.65),
           0 0 0 1px rgba(255, 255, 255, 0.04);
         --font-mono: "JetBrains Mono", monospace;
-        --transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       * {
@@ -1146,6 +1146,56 @@
           padding: 18px 16px;
         }
       }
+
+      /* === CMS upgrade: toolbar, modal, toast, drag, skeleton === */
+      .project-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+      .project-toolbar .search-wrap{position:relative;flex:1 1 220px;min-width:180px}
+      .project-toolbar .search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);font-size:.8rem}
+      .project-toolbar .search-wrap input{padding-left:34px;width:100%}
+      .project-toolbar select{width:auto;min-width:150px}
+      .toolbar-btn{background:#171d29;border:1px solid var(--card-border);color:var(--text-primary);padding:9px 14px;border-radius:var(--radius-sm);cursor:pointer;font-size:.78rem;font-weight:500;transition:var(--transition);display:inline-flex;gap:7px;align-items:center}
+      .toolbar-btn:hover{border-color:var(--card-border-hover);background:#202737}
+      .toolbar-btn.danger{color:#fda4af;border-color:rgba(244,63,94,.35)}
+      .toolbar-btn.danger:hover{background:var(--danger-subtle)}
+      .toolbar-btn:disabled{opacity:.45;cursor:not-allowed}
+      .select-all-wrap{display:inline-flex;gap:7px;align-items:center;font-size:.78rem;color:var(--text-secondary);cursor:pointer;user-select:none}
+      .project-card-top{position:relative}
+      .project-select{position:absolute;top:10px;left:10px;z-index:3;width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+      .drag-handle{position:absolute;top:8px;right:8px;z-index:3;background:rgba(9,11,15,.72);border:1px solid var(--card-border);color:var(--text-secondary);border-radius:6px;padding:5px 7px;cursor:grab;font-size:.72rem}
+      .drag-handle:active{cursor:grabbing}
+      .project-item-card.dragging{opacity:.45;border-color:var(--accent)}
+      .project-item-card.drag-over{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-ring)}
+      .project-actions{display:flex;gap:6px;flex-wrap:wrap}
+      .icon-action-btn{background:transparent;border:1px solid var(--card-border);color:var(--text-secondary);border-radius:6px;padding:5px 9px;font-size:.72rem;cursor:pointer;font-weight:500;transition:var(--transition);display:inline-flex;gap:5px;align-items:center}
+      .icon-action-btn:hover{color:var(--text-primary);border-color:var(--card-border-hover)}
+      .icon-action-btn.danger:hover{color:var(--danger);border-color:rgba(244,63,94,.4)}
+      .empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;color:var(--text-tertiary);border:1px dashed var(--card-border);border-radius:var(--radius-md)}
+      .empty-state i{font-size:1.6rem;display:block;margin-bottom:10px;color:var(--text-disabled)}
+      .skeleton-card{border:1px solid var(--card-border);border-radius:var(--radius-md);overflow:hidden;background:var(--card-inner)}
+      .skeleton-block{background:linear-gradient(100deg,#141926 40%,#1c2333 50%,#141926 60%);background-size:200% 100%;animation:skeletonPulse 1.4s ease infinite}
+      @keyframes skeletonPulse{to{background-position:-200% 0}}
+      .upload-card-box.drag-over{border-color:var(--accent);background:var(--accent-muted)}
+      .img-meta{font-size:.72rem;color:var(--text-tertiary);font-family:var(--font-mono);margin-top:6px;display:block}
+      .modal-backdrop{position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+      .modal-backdrop.open{display:flex;opacity:1}
+      .modal-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);width:min(640px,100%);max-height:92vh;overflow-y:auto;padding:24px;transform:translateY(10px);transition:transform .35s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow-lift)}
+      .modal-backdrop.open .modal-box{transform:translateY(0)}
+      .modal-box.small{width:min(440px,100%)}
+      .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+      .modal-head h3{font-size:1rem;font-weight:600}
+      .modal-close{background:transparent;border:1px solid var(--card-border);color:var(--text-secondary);width:32px;height:32px;border-radius:8px;cursor:pointer;transition:var(--transition)}
+      .modal-close:hover{color:var(--text-primary);border-color:var(--card-border-hover)}
+      .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+      #toastWrap{position:fixed;right:18px;bottom:18px;z-index:3000;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 36px))}
+      .toast{background:#141a26;border:1px solid var(--card-border);border-left:3px solid var(--accent);color:var(--text-primary);border-radius:10px;padding:13px 15px;font-size:.82rem;line-height:1.45;box-shadow:var(--shadow-lift);display:flex;gap:10px;align-items:flex-start;animation:toastIn .35s cubic-bezier(.16,1,.3,1)}
+      .toast.success{border-left-color:var(--emerald)}
+      .toast.error{border-left-color:var(--danger)}
+      .toast i{margin-top:2px}
+      .toast.success i{color:var(--emerald)} .toast.error i{color:var(--danger)} .toast.info i{color:var(--accent)}
+      .toast.leaving{opacity:0;transform:translateX(12px);transition:all .35s cubic-bezier(.16,1,.3,1)}
+      @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+      .settings-actions{display:flex;gap:10px;flex-wrap:wrap}
+      @media(max-width:640px){.project-toolbar select{flex:1}.modal-box{padding:18px}.project-toolbar{gap:8px}}
     </style>
   </head>
   <body>
@@ -1281,6 +1331,9 @@
           <li class="nav-item" onclick="switchTab('contact', this)">
             <i class="fa-solid fa-paper-plane"></i> <span>Contact & Links</span>
           </li>
+          <li class="nav-item" id="navSettings" onclick="switchTab('settings', this)">
+            <i class="fa-solid fa-gear"></i> <span>Settings</span>
+          </li>
         </ul>
         <div class="sidebar-footer">
           <a
@@ -1370,6 +1423,25 @@
               </h3>
             </div>
             <div class="cat-breakdown-box" id="statCatBreakdown"></div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-card-top">
+                <span class="metric-label">Image Storage</span>
+                <div class="metric-icon-dot"><i class="fa-solid fa-database"></i></div>
+              </div>
+              <div class="metric-info"><h3 id="statImageStorage">-</h3></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card-top">
+                <span class="metric-label">Latest Project</span>
+                <div class="metric-icon-dot"><i class="fa-solid fa-clock"></i></div>
+              </div>
+              <div class="metric-info">
+                <h3 id="statLatestProject" style="font-size:1rem;line-height:1.4">-</h3>
+                <p id="statLatestProjectDate" style="font-size:.75rem;color:var(--text-tertiary)"></p>
+              </div>
+            </div>
           </div>
           <div class="card">
             <div class="card-header-line">
@@ -1888,7 +1960,7 @@
             </div>
             <div class="form-group">
               <label>Screenshot Image</label>
-              <div class="upload-card-box">
+              <div class="upload-card-box" id="newProjUploadBox">
                 <img
                   alt="Preview"
                   class="preview-thumb"
@@ -1913,6 +1985,7 @@
                     type="file"
                   />
                   <input id="newProjImgBase64" type="hidden" />
+                  <span class="img-meta" id="newProjImgMeta">Drag and drop, paste from clipboard, or choose a file</span>
                 </div>
               </div>
             </div>
@@ -1942,6 +2015,25 @@
                 >)
               </h3>
             </div>
+            <div class="project-toolbar">
+              <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input class="form-control" id="projectSearchInput" type="text" placeholder="Search projects (Ctrl+K)" oninput="handleProjectSearch(this.value)" />
+              </div>
+              <select class="form-control" id="projectCategoryFilter" onchange="handleProjectCategoryFilter(this.value)">
+                <option value="">All Categories</option>
+              </select>
+              <select class="form-control" id="projectSortSelect" onchange="handleProjectSort(this.value)">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A-Z</option>
+              </select>
+              <label class="select-all-wrap"><input type="checkbox" id="projectSelectAll" onchange="handleSelectAllProjects(this.checked)" /> Select all</label>
+              <button type="button" class="toolbar-btn danger" id="bulkDeleteBtn" onclick="handleBulkDeleteProjects()" disabled>
+                <i class="fa-solid fa-trash"></i> Delete selected (<span id="bulkSelectedCount">0</span>)
+              </button>
+            </div>
+            <p id="projectShowingInfo" style="font-size:.75rem;color:var(--text-tertiary);margin-top:8px"></p>
             <div class="project-grid" id="projectCardsGrid"></div>
           </div>
         </div>
@@ -2034,6 +2126,55 @@
           </div>
         </div>
 
+
+        <!-- TAB 11: SETTINGS -->
+        <div class="tab-pane" id="tab-settings">
+          <div class="header-title">
+            <h1>Settings</h1>
+            <p>Backup, restore, and account security.</p>
+          </div>
+          <div class="card">
+            <div class="card-header-line">
+              <h3 class="card-title"><i class="fa-solid fa-box-archive"></i> Backup & Restore</h3>
+            </div>
+            <p style="font-size:.82rem;color:var(--text-secondary);line-height:1.6;margin-bottom:16px">
+              Export downloads your full profile and every project as one JSON file.
+              Import restores the profile and re-creates projects that are not already present.
+            </p>
+            <div class="settings-actions">
+              <button type="button" class="toolbar-btn" onclick="handleExportBackup()">
+                <i class="fa-solid fa-download"></i> Export backup
+              </button>
+              <label class="toolbar-btn" style="cursor:pointer">
+                <i class="fa-solid fa-upload"></i> Import backup
+                <input type="file" id="backupImportInput" accept="application/json,.json" style="display:none" onchange="handleImportBackup(this)" />
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header-line">
+              <h3 class="card-title"><i class="fa-solid fa-lock"></i> Change Password</h3>
+            </div>
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input class="form-control" id="currentPasswordInput" type="password" autocomplete="current-password" />
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input class="form-control" id="newPasswordInput" type="password" autocomplete="new-password" />
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input class="form-control" id="confirmPasswordInput" type="password" autocomplete="new-password" />
+              </div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="handleChangePassword()">
+              <i class="fa-solid fa-key"></i> Update Password
+            </button>
+          </div>
+        </div>
+
         <!-- PERSISTENT ACTION BAR -->
         <div class="action-bar">
           <span class="status-msg" id="statusMsg">
@@ -2056,6 +2197,84 @@
           </button>
         </div>
       </main>
+    </div>
+
+
+    <div id="toastWrap" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="editProjectModal">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="editProjectTitle">
+        <div class="modal-head">
+          <h3 id="editProjectTitle"><i class="fa-solid fa-pen" style="color:var(--accent);margin-right:8px"></i>Edit Project</h3>
+          <button type="button" class="modal-close" onclick="closeEditProjectModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <input type="hidden" id="editProjId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Project Title</label>
+            <input class="form-control" id="editProjTitle" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select class="form-control" id="editProjCategory"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Click Action Mode</label>
+            <select class="form-control" id="editProjActionType" onchange="toggleEditActionTypeFields()">
+              <option value="url">Direct Link (External URL in new tab)</option>
+              <option value="lightbox">Lightbox (Modal Image Preview)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Screenshot Presentation</label>
+            <select class="form-control" id="editProjScrollMode">
+              <option value="scroll">Scrolling Preview (Vertical hover pan)</option>
+              <option value="fit">Contained (Standard aspect ratio)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="editLiveUrlGroup">
+          <label>Live URL</label>
+          <input class="form-control" id="editProjLiveUrl" type="text" placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label>Screenshot Image (leave empty to keep current)</label>
+          <div class="upload-card-box" id="editProjUploadBox">
+            <img alt="Preview" class="preview-thumb" id="editProjImgPreview" src="https://placehold.co/100x100/171d29/94a3b8?text=Project" />
+            <div style="flex:1">
+              <input accept="image/*" id="editProjImgInput" type="file" onchange="previewImage(this,'editProjImgPreview','editProjImgBase64')" />
+              <input id="editProjImgBase64" type="hidden" />
+              <span class="img-meta" id="editProjImgMeta">Drag and drop, paste from clipboard, or choose a file</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Short Description</label>
+          <textarea class="form-control" id="editProjDesc"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="toolbar-btn" onclick="closeEditProjectModal()">Cancel</button>
+          <button type="button" class="btn-secondary" id="editProjSaveBtn" onclick="handleSaveEditProject()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="confirmModal">
+      <div class="modal-box small" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3 id="confirmModalTitle">Are you sure?</h3>
+          <button type="button" class="modal-close" onclick="resolveConfirmModal(false)" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p id="confirmModalText" style="font-size:.85rem;color:var(--text-secondary);line-height:1.6"></p>
+        <div class="modal-actions">
+          <button type="button" class="toolbar-btn" onclick="resolveConfirmModal(false)">Cancel</button>
+          <button type="button" class="toolbar-btn danger" id="confirmModalOkBtn" onclick="resolveConfirmModal(true)">Confirm</button>
+        </div>
+      </div>
     </div>
 
     <!-- SCRIPT ENGINE -->
@@ -2153,6 +2372,8 @@
       const API_PROFILE = `${BACKEND_URL}/api/profile`;
       const API_PROJECTS = `${BACKEND_URL}/api/projects`;
       const API_LOGIN = `${BACKEND_URL}/api/auth/login`;
+      const API_STATS = `${BACKEND_URL}/api/stats`;
+      const API_CHANGE_PASSWORD = `${BACKEND_URL}/api/auth/change-password`;
 
       let availableCategories = [
         "website",
@@ -2162,6 +2383,12 @@
         "uiux",
       ];
       let cachedProjectsList = [];
+      let projectSearchQuery = "";
+      let projectCategoryFilter = "";
+      let projectSortMode = "newest";
+      let selectedProjectIds = new Set();
+      let dragProjectId = null;
+      let confirmModalResolver = null;
 
       function getAuthToken() {
         return localStorage.getItem("admin_token");
@@ -2206,11 +2433,13 @@
           } else {
             errBox.innerText = data.message || "Invalid email or password";
             errBox.style.display = "block";
+            showToast(errBox.innerText, "error");
           }
         } catch (err) {
           errBox.innerText =
             "Network error. Please check your backend connection.";
           errBox.style.display = "block";
+          showToast(errBox.innerText, "error");
         } finally {
           submitBtn.disabled = false;
           submitBtn.innerHTML =
@@ -2218,8 +2447,13 @@
         }
       }
 
-      function handleAdminLogout() {
-        if (confirm("Are you sure you want to sign out?")) {
+      async function handleAdminLogout() {
+        const ok = await showConfirmModal(
+          "Sign out?",
+          "Are you sure you want to sign out of Portfolio Studio CMS?",
+          "Sign Out",
+        );
+        if (ok) {
           localStorage.removeItem("admin_token");
           checkAuth();
         }
@@ -2231,6 +2465,87 @@
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...extra,
         };
+      }
+
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message, type = "info", duration = 4200) {
+        const wrap = document.getElementById("toastWrap");
+        if (!wrap) return null;
+        const icons = {
+          success: "fa-solid fa-circle-check",
+          error: "fa-solid fa-triangle-exclamation",
+          info: "fa-solid fa-circle-info",
+        };
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<i class="${icons[type] || icons.info}"></i><span></span>`;
+        toast.querySelector("span").textContent = message;
+        wrap.appendChild(toast);
+        if (duration > 0) {
+          setTimeout(() => dismissToast(toast), duration);
+        }
+        return toast;
+      }
+
+      function updateToast(toast, message, type = "success", duration = 4200) {
+        if (!toast) return showToast(message, type, duration);
+        toast.className = `toast ${type}`;
+        const icons = {
+          success: "fa-solid fa-circle-check",
+          error: "fa-solid fa-triangle-exclamation",
+          info: "fa-solid fa-circle-info",
+        };
+        toast.innerHTML = `<i class="${icons[type] || icons.info}"></i><span></span>`;
+        toast.querySelector("span").textContent = message;
+        if (duration > 0) setTimeout(() => dismissToast(toast), duration);
+        return toast;
+      }
+
+      function dismissToast(toast) {
+        if (!toast || !toast.parentElement) return;
+        toast.classList.add("leaving");
+        setTimeout(() => toast.remove(), 360);
+      }
+
+      function showConfirmModal(title, text, okLabel = "Confirm") {
+        return new Promise((resolve) => {
+          confirmModalResolver = resolve;
+          document.getElementById("confirmModalTitle").textContent = title;
+          document.getElementById("confirmModalText").textContent = text;
+          document.getElementById("confirmModalOkBtn").textContent = okLabel;
+          document.getElementById("confirmModal").classList.add("open");
+        });
+      }
+
+      function resolveConfirmModal(result) {
+        document.getElementById("confirmModal").classList.remove("open");
+        if (confirmModalResolver) {
+          confirmModalResolver(result);
+          confirmModalResolver = null;
+        }
+      }
+
+      function formatBytes(bytes) {
+        const n = Number(bytes) || 0;
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function approxBase64Bytes(b64) {
+        if (!b64) return 0;
+        const comma = b64.indexOf(",");
+        const data = comma >= 0 ? b64.slice(comma + 1) : b64;
+        return Math.round((data.length * 3) / 4);
       }
 
       function switchTab(tabId, el) {
@@ -2299,10 +2614,55 @@
       // previewImage ফাংশন (আগের মতোই থাকবে)
       async function previewImage(input, previewId, hiddenInputId) {
         if (input.files && input.files[0]) {
-          const b64 = await fileToBase64(input.files[0]);
-          document.getElementById(previewId).src = b64;
-          if (hiddenInputId) document.getElementById(hiddenInputId).value = b64;
+          await applyProjectImageFile(input.files[0], previewId, hiddenInputId);
         }
+      }
+
+      async function applyProjectImageFile(file, previewId, hiddenInputId) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Please choose an image file", "error");
+          return;
+        }
+        const b64 = await fileToBase64(file);
+        const preview = document.getElementById(previewId);
+        preview.src = b64;
+        if (hiddenInputId) document.getElementById(hiddenInputId).value = b64;
+        const metaId =
+          previewId === "editProjImgPreview"
+            ? "editProjImgMeta"
+            : previewId === "newProjImgPreview"
+              ? "newProjImgMeta"
+              : null;
+        if (metaId) {
+          const meta = document.getElementById(metaId);
+          const img = new Image();
+          img.onload = () => {
+            meta.textContent = `${img.width} x ${img.height} px, about ${formatBytes(approxBase64Bytes(b64))} after compression`;
+          };
+          img.src = b64;
+        }
+      }
+
+      function setupImageDropZone(boxId, previewId, hiddenInputId) {
+        const box = document.getElementById(boxId);
+        if (!box || box.dataset.dropReady) return;
+        box.dataset.dropReady = "1";
+        ["dragenter", "dragover"].forEach((evt) =>
+          box.addEventListener(evt, (e) => {
+            e.preventDefault();
+            box.classList.add("drag-over");
+          }),
+        );
+        ["dragleave", "drop"].forEach((evt) =>
+          box.addEventListener(evt, (e) => {
+            e.preventDefault();
+            box.classList.remove("drag-over");
+          }),
+        );
+        box.addEventListener("drop", (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files[0];
+          if (file) applyProjectImageFile(file, previewId, hiddenInputId);
+        });
       }
 
       window.toggleActionTypeFields = function () {
@@ -2347,7 +2707,7 @@
 
       window.handleRemoveCategory = function (idx) {
         if (availableCategories.length <= 1) {
-          alert("At least one category is required");
+          showToast("At least one category is required", "error");
           return;
         }
         availableCategories.splice(idx, 1);
@@ -2498,6 +2858,7 @@
 
       // DATA LOAD & MASTER SYNC
       async function loadAllMasterData() {
+        renderProjectSkeleton();
         try {
           let profileData = {};
           let projectsData = [];
@@ -2653,44 +3014,674 @@
             Object.entries(catMap)
               .map(
                 ([cat, count]) => `
-                <div class="cat-pill"><span>${cat}</span> <strong>${count}</strong></div>
+                <div class="cat-pill"><span>${escapeHtml(cat)}</span> <strong>${count}</strong></div>
               `,
               )
               .join("");
+          loadStats();
         } catch (err) {
           console.error("Master data load error:", err);
         }
       }
 
-      function renderProjectsListUI(projects) {
-        document.getElementById("projCount").innerText = projects.length;
+      function getFilteredProjects() {
+        let list = [...cachedProjectsList];
+        if (projectCategoryFilter) {
+          list = list.filter(
+            (p) =>
+              String(p.category || "").toLowerCase() ===
+              projectCategoryFilter.toLowerCase(),
+          );
+        }
+        if (projectSearchQuery) {
+          const q = projectSearchQuery.toLowerCase();
+          list = list.filter((p) =>
+            [p.title, p.description, p.category]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
+          );
+        }
+        if (projectSortMode === "oldest") {
+          list.sort(
+            (a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0),
+          );
+        } else if (projectSortMode === "title") {
+          list.sort((a, b) =>
+            String(a.title || "").localeCompare(String(b.title || "")),
+          );
+        } else {
+          list.sort((a, b) => {
+            const ao = typeof a.sortOrder === "number" ? a.sortOrder : null;
+            const bo = typeof b.sortOrder === "number" ? b.sortOrder : null;
+            if (ao !== null && bo !== null) return ao - bo;
+            if (ao !== null) return -1;
+            if (bo !== null) return 1;
+            return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+          });
+        }
+        return list;
+      }
+
+      function isDragReorderEnabled() {
+        return (
+          projectSortMode === "newest" &&
+          !projectSearchQuery &&
+          !projectCategoryFilter
+        );
+      }
+
+      function refreshProjectCategoryFilter() {
+        const select = document.getElementById("projectCategoryFilter");
+        if (!select) return;
+        const cats = [
+          ...new Set(
+            cachedProjectsList
+              .map((p) => String(p.category || "").trim())
+              .filter(Boolean),
+          ),
+        ].sort((a, b) => a.localeCompare(b));
+        const current = projectCategoryFilter;
+        select.innerHTML =
+          '<option value="">All Categories</option>' +
+          cats
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`,
+            )
+            .join("");
+        select.value = cats.includes(current) ? current : "";
+        projectCategoryFilter = select.value;
+      }
+
+      function updateBulkDeleteUI() {
+        const count = selectedProjectIds.size;
+        const btn = document.getElementById("bulkDeleteBtn");
+        const label = document.getElementById("bulkSelectedCount");
+        if (label) label.textContent = count;
+        if (btn) btn.disabled = count === 0;
+        const selectAll = document.getElementById("projectSelectAll");
+        if (selectAll) {
+          const visible = getFilteredProjects();
+          selectAll.checked =
+            visible.length > 0 &&
+            visible.every((p) => selectedProjectIds.has(p._id));
+        }
+      }
+
+      function renderProjectSkeleton() {
         const grid = document.getElementById("projectCardsGrid");
-        grid.innerHTML = projects
+        if (!grid || cachedProjectsList.length > 0) return;
+        grid.innerHTML = Array.from({ length: 6 })
+          .map(
+            () => `
+              <div class="skeleton-card">
+                <div class="skeleton-block" style="height:140px"></div>
+                <div style="padding:14px">
+                  <div class="skeleton-block" style="height:14px;width:70%;border-radius:4px;margin-bottom:10px"></div>
+                  <div class="skeleton-block" style="height:11px;width:92%;border-radius:4px;margin-bottom:7px"></div>
+                  <div class="skeleton-block" style="height:11px;width:55%;border-radius:4px"></div>
+                </div>
+              </div>`,
+          )
+          .join("");
+      }
+
+      function renderProjectsListUI(projects) {
+        if (Array.isArray(projects)) cachedProjectsList = projects;
+        document.getElementById("projCount").innerText =
+          cachedProjectsList.length;
+        refreshProjectCategoryFilter();
+        const grid = document.getElementById("projectCardsGrid");
+        const list = getFilteredProjects();
+        const dragEnabled = isDragReorderEnabled();
+        const info = document.getElementById("projectShowingInfo");
+        if (info) {
+          info.textContent =
+            list.length === cachedProjectsList.length
+              ? dragEnabled
+                ? "Drag cards by the handle to reorder. Order saves automatically."
+                : `Showing all ${list.length} projects`
+              : `Showing ${list.length} of ${cachedProjectsList.length} projects`;
+        }
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-solid fa-folder-open"></i>
+              <p>No projects match your search or filter.</p>
+            </div>`;
+          updateBulkDeleteUI();
+          return;
+        }
+        grid.innerHTML = list
           .map((p) => {
             const isLightbox = p.actionType === "lightbox";
             const isScroll = p.scrollMode === "scroll";
+            const checked = selectedProjectIds.has(p._id) ? "checked" : "";
             return `
-              <div class="project-item-card">
-                  <img src="${p.image || "assets/img/tech-placeholder.png"}" class="project-item-img" alt="${p.title}" onerror="this.src='https://placehold.co/400x200/171d29/94a3b8?text=Project'">
+              <div class="project-item-card" data-project-id="${escapeHtml(p._id)}" ${dragEnabled ? 'draggable="false"' : ""}>
+                  <div class="project-card-top">
+                      <input type="checkbox" class="project-select" ${checked} onchange="handleToggleProjectSelect('${escapeHtml(p._id)}', this.checked)" aria-label="Select project" />
+                      ${dragEnabled ? '<span class="drag-handle" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>' : ""}
+                      <img src="${escapeHtml(p.image || "assets/img/tech-placeholder.png")}" class="project-item-img" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.src='https://placehold.co/400x200/171d29/94a3b8?text=Project'">
+                  </div>
                   <div class="project-item-body">
                       <div>
                           <div style="display:flex; gap:6px; margin-bottom: 8px; flex-wrap:wrap;">
                               <span class="badge-type ${isLightbox ? "badge-lightbox" : "badge-url"}">${isLightbox ? "Lightbox" : "Live Link"}</span>
                               <span class="badge-type badge-scroll">${isScroll ? "Scroll" : "Fit"}</span>
-                              <span style="font-size:0.72rem; color:var(--text-tertiary); font-family:var(--font-mono); text-transform:uppercase;">${p.category}</span>
+                              <span style="font-size:0.72rem; color:var(--text-tertiary); font-family:var(--font-mono); text-transform:uppercase;">${escapeHtml(p.category)}</span>
                           </div>
-                          <h4 style="margin: 4px 0 6px; font-size:0.9rem; font-weight:600; color:var(--text-primary);">${p.title}</h4>
-                          <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.4;">${p.description || ""}</p>
+                          <h4 style="margin: 4px 0 6px; font-size:0.9rem; font-weight:600; color:var(--text-primary);">${escapeHtml(p.title)}</h4>
+                          <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.4;">${escapeHtml(p.description || "")}</p>
                       </div>
-                      <div style="margin-top: 14px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--card-border); padding-top:10px;">
-                          ${p.liveUrl && !isLightbox ? `<a href="${p.liveUrl}" target="_blank" style="color:var(--accent); font-size:0.78rem; font-weight:500; text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit</a>` : '<span style="font-size:0.75rem; color:var(--text-tertiary); font-family:var(--font-mono);">MODAL</span>'}
-                          <button type="button" onclick="handleDeleteProject('${p._id}')" style="background:transparent; color:var(--text-tertiary); border:none; font-size:0.75rem; cursor:pointer; font-weight:500;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--text-tertiary)'"><i class="fa-solid fa-trash"></i> Delete</button>
+                      <div style="margin-top: 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px solid var(--card-border); padding-top:10px;">
+                          ${p.liveUrl && !isLightbox ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener" style="color:var(--accent); font-size:0.78rem; font-weight:500; text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit</a>` : '<span style="font-size:0.75rem; color:var(--text-tertiary); font-family:var(--font-mono);">MODAL</span>'}
+                          <div class="project-actions">
+                              <button type="button" class="icon-action-btn" onclick="openEditProjectModal('${escapeHtml(p._id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                              <button type="button" class="icon-action-btn" onclick="handleDuplicateProject('${escapeHtml(p._id)}')"><i class="fa-solid fa-copy"></i> Duplicate</button>
+                              <button type="button" class="icon-action-btn danger" onclick="handleDeleteProject('${escapeHtml(p._id)}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                          </div>
                       </div>
                   </div>
               </div>
             `;
           })
           .join("");
+        if (dragEnabled) attachProjectDragHandlers(grid);
+        updateBulkDeleteUI();
+      }
+
+      function attachProjectDragHandlers(grid) {
+        grid.querySelectorAll(".project-item-card").forEach((card) => {
+          const handle = card.querySelector(".drag-handle");
+          if (handle) {
+            handle.addEventListener("mousedown", () => {
+              card.draggable = true;
+            });
+            handle.addEventListener("touchstart", () => {
+              card.draggable = true;
+            }, { passive: true });
+          }
+          card.addEventListener("dragstart", (e) => {
+            dragProjectId = card.dataset.projectId;
+            card.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+            try {
+              e.dataTransfer.setData("text/plain", dragProjectId);
+            } catch (err) {}
+          });
+          card.addEventListener("dragend", () => {
+            card.classList.remove("dragging");
+            card.draggable = false;
+            grid
+              .querySelectorAll(".drag-over")
+              .forEach((c) => c.classList.remove("drag-over"));
+          });
+          card.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            if (card.dataset.projectId !== dragProjectId) {
+              card.classList.add("drag-over");
+            }
+          });
+          card.addEventListener("dragleave", () => {
+            card.classList.remove("drag-over");
+          });
+          card.addEventListener("drop", async (e) => {
+            e.preventDefault();
+            card.classList.remove("drag-over");
+            const targetId = card.dataset.projectId;
+            if (!dragProjectId || dragProjectId === targetId) return;
+            const previousOrder = [...cachedProjectsList];
+            const ordered = getFilteredProjects();
+            const fromIdx = ordered.findIndex((p) => p._id === dragProjectId);
+            const toIdx = ordered.findIndex((p) => p._id === targetId);
+            if (fromIdx < 0 || toIdx < 0) return;
+            const [moved] = ordered.splice(fromIdx, 1);
+            ordered.splice(toIdx, 0, moved);
+            ordered.forEach((p, i) => {
+              p.sortOrder = i;
+            });
+            cachedProjectsList = ordered;
+            renderProjectsListUI();
+            const toast = showToast("Saving new project order...", "info", 0);
+            try {
+              const res = await fetch(`${API_PROJECTS}/reorder`, {
+                method: "PATCH",
+                headers: getAuthHeaders({ "Content-Type": "application/json" }),
+                body: JSON.stringify({ order: ordered.map((p) => p._id) }),
+              });
+              if (!res.ok) throw new Error("Reorder failed");
+              updateToast(toast, "Project order saved", "success");
+            } catch (err) {
+              cachedProjectsList = previousOrder;
+              renderProjectsListUI();
+              updateToast(
+                toast,
+                "Could not save the new order. Previous order restored.",
+                "error",
+              );
+            } finally {
+              dragProjectId = null;
+            }
+          });
+        });
+      }
+
+      function handleProjectSearch(value) {
+        projectSearchQuery = String(value || "").trim();
+        renderProjectsListUI();
+      }
+
+      function handleProjectCategoryFilter(value) {
+        projectCategoryFilter = value || "";
+        renderProjectsListUI();
+      }
+
+      function handleProjectSort(value) {
+        projectSortMode = value || "newest";
+        renderProjectsListUI();
+      }
+
+      function handleToggleProjectSelect(id, checked) {
+        if (checked) selectedProjectIds.add(id);
+        else selectedProjectIds.delete(id);
+        updateBulkDeleteUI();
+      }
+
+      function handleSelectAllProjects(checked) {
+        getFilteredProjects().forEach((p) => {
+          if (checked) selectedProjectIds.add(p._id);
+          else selectedProjectIds.delete(p._id);
+        });
+        renderProjectsListUI();
+      }
+
+      async function handleBulkDeleteProjects() {
+        const ids = [...selectedProjectIds];
+        if (ids.length === 0) return;
+        const ok = await showConfirmModal(
+          "Delete selected projects?",
+          `This will permanently delete ${ids.length} project${ids.length === 1 ? "" : "s"}. This cannot be undone.`,
+          "Delete",
+        );
+        if (!ok) return;
+        const toast = showToast(`Deleting 0 of ${ids.length} projects...`, "info", 0);
+        let done = 0;
+        let failed = 0;
+        for (const id of ids) {
+          try {
+            const res = await fetch(`${API_PROJECTS}/${id}`, {
+              method: "DELETE",
+              headers: getAuthHeaders(),
+            });
+            if (!res.ok) throw new Error("delete failed");
+            cachedProjectsList = cachedProjectsList.filter((p) => p._id !== id);
+            selectedProjectIds.delete(id);
+            done++;
+          } catch (err) {
+            failed++;
+          }
+          updateToast(
+            toast,
+            `Deleting ${done + failed} of ${ids.length} projects...`,
+            "info",
+            0,
+          );
+        }
+        renderProjectsListUI();
+        updateToast(
+          toast,
+          failed
+            ? `Deleted ${done} projects. ${failed} could not be deleted.`
+            : `Deleted ${done} project${done === 1 ? "" : "s"} successfully`,
+          failed ? "error" : "success",
+        );
+        loadStats();
+      }
+
+      function toggleEditActionTypeFields() {
+        const action = document.getElementById("editProjActionType").value;
+        document.getElementById("editLiveUrlGroup").style.display =
+          action === "lightbox" ? "none" : "flex";
+      }
+
+      function openEditProjectModal(id) {
+        const project = cachedProjectsList.find((p) => p._id === id);
+        if (!project) {
+          showToast("Project not found. Please refresh the list.", "error");
+          return;
+        }
+        document.getElementById("editProjId").value = project._id;
+        document.getElementById("editProjTitle").value = project.title || "";
+        const catSelect = document.getElementById("editProjCategory");
+        const cats = [
+          ...new Set([
+            ...availableCategories,
+            project.category,
+            ...cachedProjectsList.map((p) => p.category),
+          ].filter(Boolean)),
+        ];
+        catSelect.innerHTML = cats
+          .map(
+            (cat) =>
+              `<option value="${escapeHtml(String(cat).toLowerCase().replace(/\s+/g, "-"))}">${escapeHtml(cat)}</option>`,
+          )
+          .join("");
+        catSelect.value = String(project.category || "")
+          .toLowerCase()
+          .replace(/\s+/g, "-");
+        document.getElementById("editProjActionType").value =
+          project.actionType || "url";
+        document.getElementById("editProjScrollMode").value =
+          project.scrollMode || "fit";
+        document.getElementById("editProjLiveUrl").value = project.liveUrl || "";
+        document.getElementById("editProjDesc").value = project.description || "";
+        document.getElementById("editProjImgPreview").src =
+          project.image || "https://placehold.co/100x100/171d29/94a3b8?text=Project";
+        document.getElementById("editProjImgBase64").value = "";
+        document.getElementById("editProjImgInput").value = "";
+        document.getElementById("editProjImgMeta").textContent =
+          "Current image shown. Drag and drop, paste, or choose a file to replace it.";
+        toggleEditActionTypeFields();
+        setupImageDropZone("editProjUploadBox", "editProjImgPreview", "editProjImgBase64");
+        document.getElementById("editProjectModal").classList.add("open");
+        setTimeout(() => document.getElementById("editProjTitle").focus(), 60);
+      }
+
+      function closeEditProjectModal() {
+        document.getElementById("editProjectModal").classList.remove("open");
+      }
+
+      async function handleSaveEditProject() {
+        const id = document.getElementById("editProjId").value;
+        const title = document.getElementById("editProjTitle").value.trim();
+        if (!title) {
+          showToast("Please enter project title", "error");
+          return;
+        }
+        const payload = {
+          title,
+          category: document.getElementById("editProjCategory").value,
+          actionType: document.getElementById("editProjActionType").value,
+          scrollMode: document.getElementById("editProjScrollMode").value,
+          liveUrl: document.getElementById("editProjLiveUrl").value.trim(),
+          description: document.getElementById("editProjDesc").value.trim(),
+        };
+        const newImage = document.getElementById("editProjImgBase64").value;
+        if (newImage) payload.image = newImage;
+        const btn = document.getElementById("editProjSaveBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+        try {
+          const res = await fetch(`${API_PROJECTS}/${id}`, {
+            method: "PUT",
+            headers: getAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || "Failed to update project");
+          }
+          const updated = await res.json().catch(() => null);
+          const idx = cachedProjectsList.findIndex((p) => p._id === id);
+          if (idx >= 0) {
+            cachedProjectsList[idx] = updated && updated._id
+              ? { ...cachedProjectsList[idx], ...updated }
+              : { ...cachedProjectsList[idx], ...payload };
+          }
+          closeEditProjectModal();
+          renderProjectsListUI();
+          showToast("Project updated successfully", "success");
+          loadStats();
+        } catch (err) {
+          showToast(err.message || "Network error while updating project", "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
+        }
+      }
+
+      async function handleDuplicateProject(id) {
+        const project = cachedProjectsList.find((p) => p._id === id);
+        if (!project) return;
+        const toast = showToast("Duplicating project...", "info", 0);
+        try {
+          const res = await fetch(API_PROJECTS, {
+            method: "POST",
+            headers: getAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({
+              title: `${project.title} (Copy)`,
+              category: project.category,
+              actionType: project.actionType,
+              scrollMode: project.scrollMode,
+              liveUrl: project.liveUrl || "",
+              description: project.description || "",
+              image: project.image,
+            }),
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || "Failed to duplicate project");
+          }
+          const created = await res.json().catch(() => null);
+          if (created && created._id) {
+            cachedProjectsList = [created, ...cachedProjectsList];
+            renderProjectsListUI();
+          } else {
+            await loadAllMasterData();
+          }
+          updateToast(toast, "Project duplicated successfully", "success");
+          loadStats();
+        } catch (err) {
+          updateToast(toast, err.message || "Network error while duplicating project", "error");
+        }
+      }
+
+      async function loadStats() {
+        try {
+          const res = await fetch(API_STATS, { headers: getAuthHeaders() });
+          if (!res.ok) return;
+          const stats = await res.json();
+          if (typeof stats.totalProjects === "number") {
+            document.getElementById("statTotalProjects").innerText =
+              stats.totalProjects;
+          }
+          if (stats.categoryCounts) {
+            document.getElementById("statCatBreakdown").innerHTML =
+              Object.entries(stats.categoryCounts)
+                .map(
+                  ([cat, count]) => `
+                <div class="cat-pill"><span>${escapeHtml(cat)}</span> <strong>${count}</strong></div>
+              `,
+                )
+                .join("");
+          }
+          const storageEl = document.getElementById("statImageStorage");
+          if (storageEl && typeof stats.totalImageBytes === "number") {
+            storageEl.innerText = formatBytes(stats.totalImageBytes);
+          }
+          const latestEl = document.getElementById("statLatestProject");
+          const latestDateEl = document.getElementById("statLatestProjectDate");
+          if (latestEl) {
+            if (stats.latestProject && stats.latestProject.title) {
+              latestEl.innerText = stats.latestProject.title;
+              if (latestDateEl && stats.latestProject.createdAt) {
+                latestDateEl.innerText = new Date(
+                  stats.latestProject.createdAt,
+                ).toLocaleDateString(undefined, {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                });
+              }
+            } else {
+              latestEl.innerText = "No projects yet";
+              if (latestDateEl) latestDateEl.innerText = "";
+            }
+          }
+        } catch (err) {
+          console.warn("Stats load skipped:", err);
+        }
+      }
+
+      async function handleExportBackup() {
+        const toast = showToast("Preparing backup export...", "info", 0);
+        try {
+          const [profileRes, projectsRes] = await Promise.all([
+            fetch(API_PROFILE, { headers: getAuthHeaders() }),
+            fetch(API_PROJECTS, { headers: getAuthHeaders() }),
+          ]);
+          if (!profileRes.ok || !projectsRes.ok) {
+            throw new Error("Could not fetch fresh backup data");
+          }
+          const backup = {
+            exportedAt: new Date().toISOString(),
+            profile: await profileRes.json(),
+            projects: await projectsRes.json(),
+          };
+          const blob = new Blob([JSON.stringify(backup, null, 2)], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          updateToast(toast, "Backup exported successfully", "success");
+        } catch (err) {
+          updateToast(toast, err.message || "Backup export failed", "error");
+        }
+      }
+
+      async function handleImportBackup(input) {
+        const file = input.files && input.files[0];
+        input.value = "";
+        if (!file) return;
+        let backup;
+        try {
+          backup = JSON.parse(await file.text());
+        } catch (err) {
+          showToast("That file is not valid backup JSON", "error");
+          return;
+        }
+        const projects = Array.isArray(backup.projects) ? backup.projects : [];
+        const ok = await showConfirmModal(
+          "Import this backup?",
+          `This will overwrite your current profile with the backup profile and re-create up to ${projects.length} projects. Projects with the same title and category already in the CMS will be skipped. This cannot be undone, so export a fresh backup first if you are unsure.`,
+          "Import Backup",
+        );
+        if (!ok) return;
+        const toast = showToast("Importing backup...", "info", 0);
+        let created = 0;
+        let skipped = 0;
+        let failed = 0;
+        try {
+          if (backup.profile && Object.keys(backup.profile).length > 0) {
+            const formData = new FormData();
+            Object.entries(backup.profile).forEach(([key, value]) => {
+              if (value === null || value === undefined) return;
+              formData.append(
+                key,
+                typeof value === "object" ? JSON.stringify(value) : String(value),
+              );
+            });
+            const profileRes = await fetch(API_PROFILE, {
+              method: "POST",
+              headers: getAuthHeaders(),
+              body: formData,
+            });
+            if (!profileRes.ok) throw new Error("Profile import failed");
+          }
+          const existingKeys = new Set(
+            cachedProjectsList.map(
+              (p) =>
+                `${String(p.title || "").toLowerCase()}|${String(p.category || "").toLowerCase()}`,
+            ),
+          );
+          for (const project of projects) {
+            const key = `${String(project.title || "").toLowerCase()}|${String(project.category || "").toLowerCase()}`;
+            if (!project.title || !project.image || existingKeys.has(key)) {
+              skipped++;
+              continue;
+            }
+            try {
+              const res = await fetch(API_PROJECTS, {
+                method: "POST",
+                headers: getAuthHeaders({ "Content-Type": "application/json" }),
+                body: JSON.stringify({
+                  title: project.title,
+                  category: project.category,
+                  actionType: project.actionType || "url",
+                  scrollMode: project.scrollMode || "fit",
+                  liveUrl: project.liveUrl || "",
+                  description: project.description || "",
+                  image: project.image,
+                }),
+              });
+              if (!res.ok) throw new Error("create failed");
+              existingKeys.add(key);
+              created++;
+            } catch (err) {
+              failed++;
+            }
+            updateToast(
+              toast,
+              `Importing projects: ${created} created, ${skipped} skipped, ${failed} failed...`,
+              "info",
+              0,
+            );
+          }
+          await loadAllMasterData();
+          updateToast(
+            toast,
+            `Import complete: ${created} created, ${skipped} skipped, ${failed} failed`,
+            failed ? "error" : "success",
+            7000,
+          );
+        } catch (err) {
+          updateToast(toast, err.message || "Backup import failed", "error", 7000);
+        }
+      }
+
+      async function handleChangePassword() {
+        const currentPassword =
+          document.getElementById("currentPasswordInput").value;
+        const newPassword = document.getElementById("newPasswordInput").value;
+        const confirmPassword =
+          document.getElementById("confirmPasswordInput").value;
+        if (!currentPassword || !newPassword) {
+          showToast("Please fill in current and new password", "error");
+          return;
+        }
+        if (newPassword.length < 8) {
+          showToast("New password must be at least 8 characters", "error");
+          return;
+        }
+        if (newPassword !== confirmPassword) {
+          showToast("New password and confirmation do not match", "error");
+          return;
+        }
+        try {
+          const res = await fetch(API_CHANGE_PASSWORD, {
+            method: "POST",
+            headers: getAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ currentPassword, newPassword }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.message || "Password change failed");
+          }
+          document.getElementById("currentPasswordInput").value = "";
+          document.getElementById("newPasswordInput").value = "";
+          document.getElementById("confirmPasswordInput").value = "";
+          showToast("Password updated successfully", "success");
+        } catch (err) {
+          showToast(err.message || "Network error while changing password", "error");
+        }
       }
 
       // CREATE PROJECT
@@ -2704,11 +3695,11 @@
         const image = document.getElementById("newProjImgBase64").value;
 
         if (!title) {
-          alert("Please enter project title");
+          showToast("Please enter project title", "error");
           return;
         }
         if (!image) {
-          alert("Please choose a screenshot image");
+          showToast("Please choose a screenshot image", "error");
           return;
         }
 
@@ -2728,38 +3719,53 @@
           });
 
           if (res.ok) {
-            alert("✓ Project uploaded & registered successfully");
+            showToast("Project uploaded & registered successfully", "success");
             document.getElementById("newProjTitle").value = "";
             document.getElementById("newProjLiveUrl").value = "";
             document.getElementById("newProjDesc").value = "";
-            document.getElementById("newProjImgPreview").src = "";
+            document.getElementById("newProjImgPreview").src =
+              "https://placehold.co/100x100/171d29/94a3b8?text=Project";
             document.getElementById("newProjImgBase64").value = "";
+            document.getElementById("newProjImgInput").value = "";
+            document.getElementById("newProjImgMeta").textContent =
+              "Drag and drop, paste from clipboard, or choose a file";
             loadAllMasterData();
           } else {
-            const err = await res.json();
-            alert(err.message || "Failed to save project");
+            const err = await res.json().catch(() => ({}));
+            showToast(err.message || "Failed to save project", "error");
           }
         } catch (err) {
           console.error(err);
-          alert("Network error while saving project");
+          showToast("Network error while saving project", "error");
         }
       }
 
       // DELETE PROJECT
       async function handleDeleteProject(id) {
-        if (!confirm("Are you sure you want to remove this project?")) return;
+        const project = cachedProjectsList.find((p) => p._id === id);
+        const ok = await showConfirmModal(
+          "Delete this project?",
+          `Are you sure you want to remove "${project ? project.title : "this project"}"? This cannot be undone.`,
+          "Delete",
+        );
+        if (!ok) return;
         try {
           const res = await fetch(`${API_PROJECTS}/${id}`, {
             method: "DELETE",
             headers: getAuthHeaders(),
           });
           if (res.ok) {
-            loadAllMasterData();
+            cachedProjectsList = cachedProjectsList.filter((p) => p._id !== id);
+            selectedProjectIds.delete(id);
+            renderProjectsListUI();
+            showToast("Project deleted successfully", "success");
+            loadStats();
           } else {
-            alert("Failed to delete project");
+            showToast("Failed to delete project", "error");
           }
         } catch (err) {
           console.error(err);
+          showToast("Network error while deleting project", "error");
         }
       }
 
@@ -2911,17 +3917,20 @@
             status.innerHTML =
               '<i class="fa-regular fa-circle-check" style="color:var(--emerald);"></i> All changes saved & published live';
             status.style.color = "var(--emerald)";
+            showToast("All changes saved & published live", "success");
             loadAllMasterData();
           } else {
             status.innerHTML =
               '<i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Failed to save updates.';
             status.style.color = "var(--danger)";
+            showToast("Failed to save updates", "error");
           }
         } catch (err) {
           console.error(err);
           status.innerHTML =
             '<i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Network error while saving.';
           status.style.color = "var(--danger)";
+          showToast("Network error while saving", "error");
         } finally {
           btn.disabled = false;
           btn.innerHTML =
@@ -2930,7 +3939,115 @@
       }
 
       // Auto Run
-      document.addEventListener("DOMContentLoaded", checkAuth);
+      document.addEventListener("DOMContentLoaded", () => {
+        checkAuth();
+        setupImageDropZone(
+          "newProjUploadBox",
+          "newProjImgPreview",
+          "newProjImgBase64",
+        );
+        setupImageDropZone(
+          "editProjUploadBox",
+          "editProjImgPreview",
+          "editProjImgBase64",
+        );
+
+        document
+          .getElementById("editProjectModal")
+          .addEventListener("click", (e) => {
+            if (e.target.id === "editProjectModal") closeEditProjectModal();
+          });
+        document
+          .getElementById("confirmModal")
+          .addEventListener("click", (e) => {
+            if (e.target.id === "confirmModal") resolveConfirmModal(false);
+          });
+
+        document.addEventListener("paste", (e) => {
+          const items =
+            e.clipboardData && e.clipboardData.items
+              ? [...e.clipboardData.items]
+              : [];
+          const imageItem = items.find((item) =>
+            item.type.startsWith("image/"),
+          );
+          if (!imageItem) return;
+          const file = imageItem.getAsFile();
+          if (!file) return;
+          const editOpen = document
+            .getElementById("editProjectModal")
+            .classList.contains("open");
+          const projectsActive = document
+            .getElementById("tab-projects")
+            .classList.contains("active");
+          if (editOpen) {
+            e.preventDefault();
+            applyProjectImageFile(file, "editProjImgPreview", "editProjImgBase64");
+            showToast("Image pasted from clipboard", "success");
+          } else if (projectsActive) {
+            e.preventDefault();
+            applyProjectImageFile(file, "newProjImgPreview", "newProjImgBase64");
+            showToast("Image pasted from clipboard", "success");
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          const mod = e.ctrlKey || e.metaKey;
+          if (e.key === "Escape") {
+            if (
+              document
+                .getElementById("confirmModal")
+                .classList.contains("open")
+            ) {
+              resolveConfirmModal(false);
+            } else if (
+              document
+                .getElementById("editProjectModal")
+                .classList.contains("open")
+            ) {
+              closeEditProjectModal();
+            }
+            return;
+          }
+          if (mod && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+            const activePane = document.querySelector(".tab-pane.active");
+            const profileTabs = [
+              "tab-branding",
+              "tab-hero",
+              "tab-about",
+              "tab-funfacts",
+              "tab-services",
+              "tab-technologies",
+              "tab-skills",
+              "tab-resume",
+              "tab-contact",
+            ];
+            if (activePane && profileTabs.includes(activePane.id)) {
+              handleSaveAllProfileData();
+            }
+          }
+          if (mod && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const projectsTab = document.getElementById("tab-projects");
+            if (!projectsTab.classList.contains("active")) {
+              const navItems = document.querySelectorAll(".nav-item");
+              navItems.forEach((item) => {
+                if (item.textContent.includes("Projects")) {
+                  switchTab("projects", item);
+                }
+              });
+            }
+            setTimeout(() => {
+              const search = document.getElementById("projectSearchInput");
+              if (search) {
+                search.focus();
+                search.select();
+              }
+            }, 60);
+          }
+        });
+      });
     </script>
   </body>
 </html>
