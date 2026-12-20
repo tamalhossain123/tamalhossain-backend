@@ -2034,7 +2034,7 @@
             <div class="project-toolbar">
               <div class="search-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input class="form-control" id="projectSearchInput" type="search" name="project-search-nofill" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search projects (Ctrl+K)" oninput="handleProjectSearch(this.value)" />
+                <input class="form-control" id="projectSearchInput" type="search" name="project-search-nofill" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search projects (Ctrl+K)" readonly onfocus="this.removeAttribute('readonly')" oninput="handleProjectSearch(this.value)" />
               </div>
               <select class="form-control" id="projectCategoryFilter" onchange="handleProjectCategoryFilter(this.value)">
                 <option value="">All Categories</option>
@@ -3884,7 +3884,17 @@
       // Auto Run
       document.addEventListener("DOMContentLoaded", () => {
         const searchInput = document.getElementById("projectSearchInput");
-        if (searchInput) searchInput.value = "";
+        if (searchInput) {
+          searchInput.value = "";
+          [300, 1000, 2500].forEach((ms) =>
+            setTimeout(() => {
+              if (document.activeElement !== searchInput && searchInput.value) {
+                searchInput.value = "";
+                handleProjectSearch("");
+              }
+            }, ms),
+          );
+        }
         checkAuth();
         setupImageDropZone(
           "newProjUploadBox",
