@@ -3,7 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Portfolio Studio CMS | Md. Tamal Hossain</title>
+    <title>Portfolio Dashboard CMS | Md. Tamal Hossain</title>
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d10" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f7" />
+    <script>
+      /* Theme init before first paint: saved choice wins, else system. */
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("dashboard-theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
     <!-- Modern Human-crafted Typographic & Icon Stack -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -64,6 +79,65 @@
         --radius-xl: var(--radius-card);
         --shadow-subtle: none;
         --shadow-lift: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+        --accent-text: #171208;
+        --selection-text: #14100a;
+        --accent-border: rgba(229, 169, 60, 0.35);
+        --accent-border-soft: rgba(229, 169, 60, 0.3);
+        --danger-border: rgba(229, 72, 77, 0.4);
+        --danger-text: #ff8589;
+        --steel-soft: rgba(110, 159, 255, 0.1);
+        --steel-border: rgba(110, 159, 255, 0.3);
+        --overlay: rgba(4, 5, 7, 0.72);
+        --backdrop: rgba(0, 0, 0, 0.6);
+        --drag-handle-bg: rgba(11, 13, 16, 0.72);
+        --scroll-thumb-hover: #2a303d;
+        --chart-track: rgba(255, 255, 255, 0.06);
+        color-scheme: dark;
+      }
+
+      /* ============ LIGHT THEME ============ */
+      html[data-theme="light"] {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eef0f3;
+        --surface-3: #e3e7ed;
+        --border: rgba(16, 24, 40, 0.09);
+        --border-strong: rgba(16, 24, 40, 0.17);
+        --accent: #cf921f;
+        --accent-hover: #bd841a;
+        --accent-soft: rgba(229, 169, 60, 0.16);
+        --accent-ring: rgba(207, 146, 31, 0.32);
+        --text: #161a21;
+        --text-2: #525b6b;
+        --text-3: #8a93a3;
+        --danger: #d92d20;
+        --danger-soft: rgba(217, 45, 32, 0.08);
+        --emerald: #12805c;
+        --steel-blue: #3b6fd4;
+        --input-bg: #ffffff;
+        --shadow-lift: 0 24px 48px -16px rgba(16, 24, 40, 0.18);
+        --accent-text: #171208;
+        --selection-text: #14100a;
+        --accent-border: rgba(207, 146, 31, 0.45);
+        --accent-border-soft: rgba(207, 146, 31, 0.38);
+        --danger-border: rgba(217, 45, 32, 0.4);
+        --danger-text: #b42318;
+        --steel-soft: rgba(59, 111, 212, 0.1);
+        --steel-border: rgba(59, 111, 212, 0.32);
+        --overlay: rgba(22, 26, 33, 0.45);
+        --backdrop: rgba(22, 26, 33, 0.4);
+        --drag-handle-bg: rgba(255, 255, 255, 0.88);
+        --scroll-thumb-hover: #c6ccd6;
+        --chart-track: rgba(16, 24, 40, 0.07);
+        color-scheme: light;
+      }
+
+      /* Smooth theme fade on surfaces that have no transition of their own.
+         Class-level transitions (var(--transition)) still win over this. */
+      * {
+        transition-property: background-color, border-color, color, fill, stroke;
+        transition-duration: 0.35s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       * {
@@ -85,11 +159,11 @@
         line-height: 1.55;
       }
 
-      ::selection { background: var(--accent); color: #14100a; }
+      ::selection { background: var(--accent); color: var(--selection-text); }
       ::-webkit-scrollbar { width: 10px; height: 10px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 8px; border: 2px solid var(--bg); }
-      ::-webkit-scrollbar-thumb:hover { background: #2a303d; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
 
       a { color: var(--accent); text-decoration: none; }
       button { font: inherit; cursor: pointer; }
@@ -234,7 +308,7 @@
 
       .sidebar-backdrop {
         position: fixed; inset: 0;
-        background: rgba(0, 0, 0, 0.6);
+        background: var(--backdrop);
         opacity: 0; pointer-events: none;
         transition: var(--transition);
         z-index: 190;
@@ -280,6 +354,21 @@
         white-space: nowrap;
       }
       .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+      .theme-toggle-btn {
+        width: 42px; height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface);
+        color: var(--text-2);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-ctl);
+        font-size: 0.95rem;
+        transition: var(--transition);
+        flex: 0 0 auto;
+      }
+      .theme-toggle-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+      .theme-toggle-btn:active { transform: translateY(0) scale(0.94); }
 
       /* ============ TABS ============ */
       .tab-pane { display: none; }
@@ -309,7 +398,7 @@
         font-size: 0.68rem;
         letter-spacing: 0.12em;
         color: var(--accent);
-        border: 1px solid rgba(229, 169, 60, 0.35);
+        border: 1px solid var(--accent-border);
         background: var(--accent-soft);
         padding: 5px 10px;
         border-radius: 999px;
@@ -443,7 +532,7 @@
         justify-content: center;
         gap: 9px;
         background: var(--accent);
-        color: #171208;
+        color: var(--accent-text);
         border: 1px solid var(--accent);
         border-radius: var(--radius-ctl);
         padding: 11px 20px;
@@ -653,7 +742,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(11, 13, 16, 0.72);
+        background: var(--drag-handle-bg);
         border: 1px solid var(--border-strong);
         border-radius: var(--radius-sm);
         color: var(--text-2);
@@ -682,7 +771,7 @@
         text-transform: uppercase;
         color: var(--accent);
         background: var(--accent-soft);
-        border: 1px solid rgba(229, 169, 60, 0.3);
+        border: 1px solid var(--accent-border-soft);
         padding: 4px 9px;
         border-radius: 999px;
       }
@@ -769,13 +858,13 @@
         animation: paneIn 0.35s var(--ease);
       }
       .login-header { text-align: left; margin-bottom: 28px; }
-      .studio-mark {
+      .dashboard-mark {
         width: 48px; height: 48px;
         display: flex;
         align-items: center;
         justify-content: center;
         background: var(--accent-soft);
-        border: 1px solid rgba(229, 169, 60, 0.35);
+        border: 1px solid var(--accent-border);
         border-radius: 14px;
         color: var(--accent);
         font-size: 1.15rem;
@@ -786,8 +875,8 @@
       .login-error-msg {
         display: none;
         background: var(--danger-soft);
-        border: 1px solid rgba(229, 72, 77, 0.4);
-        color: #ff8589;
+        border: 1px solid var(--danger-border);
+        color: var(--danger-text);
         border-radius: var(--radius-ctl);
         padding: 11px 14px;
         font-size: 0.85rem;
@@ -805,7 +894,7 @@
         align-items: center;
         justify-content: center;
         padding: 20px;
-        background: rgba(4, 5, 7, 0.72);
+        background: var(--overlay);
       }
       .modal-backdrop.open { display: flex; animation: fadeIn 0.35s var(--ease); }
       @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -947,7 +1036,7 @@
       }
       .icon-action-btn.danger { color: var(--text-2); }
       .icon-action-btn.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
-      .badge-url { color: var(--steel-blue); background: rgba(110, 159, 255, 0.1); border-color: rgba(110, 159, 255, 0.3); }
+      .badge-url { color: var(--steel-blue); background: var(--steel-soft); border-color: var(--steel-border); }
       .badge-lightbox { color: var(--accent); }
       .badge-scroll { color: var(--text-2); background: var(--surface-2); border-color: var(--border-strong); }
 
@@ -1055,7 +1144,7 @@
     <header class="mobile-topbar">
       <div class="brand-title">
         <i class="fa-solid fa-cube" style="color: var(--accent)"></i>
-        <span>Studio CMS</span>
+        <span>Dashboard CMS</span>
       </div>
       <button
         aria-label="Toggle Navigation"
@@ -1083,7 +1172,7 @@
     >
       <div class="login-card">
         <div class="login-header">
-          <div class="studio-mark">
+          <div class="dashboard-mark">
             <i class="fa-solid fa-cube"></i>
           </div>
           <h2>Tamal Portfolio Dashboard</h2>
@@ -1114,7 +1203,7 @@
             />
           </div>
           <button class="btn-login-submit" id="loginSubmitBtn" type="submit">
-            <span>Sign In to Studio</span>
+            <span>Sign In to Dashboard</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
         </form>
@@ -1207,9 +1296,19 @@
       <!-- MAIN VIEW -->
       <main class="main-content">
         <div class="topbar">
-          <span class="topbar-title">Portfolio Studio</span>
+          <span class="topbar-title">Portfolio Dashboard</span>
           <span class="topbar-sub">Content Manager</span>
           <div class="topbar-actions">
+            <button
+              aria-label="Toggle light and dark theme"
+              class="theme-toggle-btn"
+              id="themeToggleBtn"
+              onclick="toggleDashboardTheme()"
+              title="Toggle light / dark theme"
+              type="button"
+            >
+              <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
+            </button>
             <a class="toolbar-btn" href="https://tamalhossain.netlify.app" target="_blank" rel="noopener">
               <i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Live Site</span>
             </a>
@@ -1434,7 +1533,7 @@
           <div class="header-title">
             <h1>Branding & Assets</h1>
             <p>
-              Maintain your site navbar mark, browser favicon, and studio
+              Maintain your site navbar mark, browser favicon, and dashboard
               avatar.
             </p>
           </div>
@@ -1501,7 +1600,7 @@
           </div>
           <div class="card">
             <div class="form-group">
-              <label>Studio Admin Avatar</label>
+              <label>Dashboard Admin Avatar</label>
               <div class="upload-card-box">
                 <img
                   alt="Avatar"
@@ -2229,14 +2328,14 @@
         } finally {
           submitBtn.disabled = false;
           submitBtn.innerHTML =
-            '<span>Sign In to Studio</span> <i class="fa-solid fa-arrow-right"></i>';
+            '<span>Sign In to Dashboard</span> <i class="fa-solid fa-arrow-right"></i>';
         }
       }
 
       async function handleAdminLogout() {
         const ok = await showConfirmModal(
           "Sign out?",
-          "Are you sure you want to sign out of Portfolio Studio CMS?",
+          "Are you sure you want to sign out of Portfolio Dashboard CMS?",
           "Sign Out",
         );
         if (ok) {
@@ -3870,7 +3969,12 @@
           }).observe(el, { childList: true, characterData: true, subtree: true });
         });
 
-        var COLORS = ["#e5a93c", "#6e9fff", "#30a46c", "#e5484d", "#9e8cfc", "#46a5a0", "#d97b4f", "#8b95a7"];
+        var COLORS_DARK = ["#e5a93c", "#6e9fff", "#30a46c", "#e5484d", "#9e8cfc", "#46a5a0", "#d97b4f", "#8b95a7"];
+        var COLORS_LIGHT = ["#cf921f", "#3b6fd4", "#12805c", "#d92d20", "#7c63e0", "#2f8a84", "#c96a3a", "#6b7686"];
+        function chartColors() {
+          return document.documentElement.getAttribute("data-theme") === "light"
+            ? COLORS_LIGHT : COLORS_DARK;
+        }
 
         function renderChart() {
           var box = document.getElementById("statCatBreakdown");
@@ -3896,6 +4000,9 @@
           var total = data.reduce(function (s, d) { return s + d.count; }, 0);
           var max = data[0].count;
           var R = 72, C = 2 * Math.PI * R, offset = 0;
+          var COLORS = chartColors();
+          var trackColor = getComputedStyle(document.documentElement)
+            .getPropertyValue("--chart-track").trim() || "rgba(255,255,255,0.06)";
           var circles = data.map(function (d, i) {
             var frac = d.count / total;
             var seg = Math.max(frac * C - 3, 0);
@@ -3915,7 +4022,7 @@
           }).join("");
           chart.innerHTML =
             '<div class="cat-donut"><svg viewBox="0 0 168 168">' +
-            '<circle cx="84" cy="84" r="' + R + '" stroke="rgba(255,255,255,0.06)" stroke-dasharray="' + C.toFixed(1) + ' 0"></circle>' +
+            '<circle cx="84" cy="84" r="' + R + '" stroke="' + trackColor + '" stroke-dasharray="' + C.toFixed(1) + ' 0"></circle>' +
             circles +
             '</svg><div class="cat-donut-center"><strong>' + total + "</strong><span>Projects</span></div></div>" +
             '<div class="cat-bars">' + bars + "</div>";
@@ -3931,12 +4038,37 @@
           });
         }
 
+        window.__renderCatChart = renderChart;
         var breakdown = document.getElementById("statCatBreakdown");
         if (breakdown) {
           new MutationObserver(renderChart).observe(breakdown, { childList: true });
           renderChart();
         }
       })();
+    </script>
+    <script>
+      /* Theme toggle: persists choice, swaps icon, re-renders chart. */
+      function syncThemeToggleIcon() {
+        var icon = document.getElementById("themeToggleIcon");
+        if (!icon) return;
+        var isLight =
+          document.documentElement.getAttribute("data-theme") === "light";
+        icon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+        var btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          btn.title = isLight ? "Switch to dark theme" : "Switch to light theme";
+        }
+      }
+      function toggleDashboardTheme() {
+        var next =
+          document.documentElement.getAttribute("data-theme") === "light"
+            ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("dashboard-theme", next); } catch (e) {}
+        syncThemeToggleIcon();
+        if (window.__renderCatChart) window.__renderCatChart();
+      }
+      syncThemeToggleIcon();
     </script>
   </body>
 </html>
