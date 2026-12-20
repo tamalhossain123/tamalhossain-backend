@@ -92,3 +92,5 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 module.exports = app;
+
+// redeploy trigger after env rotation 2026-12-21
